@@ -1,0 +1,13 @@
+{
+  "name": "teeup-main",
+  "version": "1.0.0",
+  "description": "Find your golf people. A social coordination app for golfers — post open tee times, join rounds, and match with players whose on-course vibe fits yours.",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs"
+}

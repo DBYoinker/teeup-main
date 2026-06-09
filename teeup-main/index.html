@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script>
+  /* In the native app shell, skip the marketing site and open the app/login directly */
+  (function(){
+    try{
+      var nativ = (window.Capacitor && typeof window.Capacitor.isNativePlatform==='function' && window.Capacitor.isNativePlatform())
+        || /^(capacitor|ionic):$/i.test(location.protocol);
+      if(nativ){ location.replace('app.html#app'); }
+    }catch(e){}
+  })();
+</script>
+<title>TeeUp — Find golfers you actually want to play with</title>
+<meta name="description" content="TeeUp matches you with golfers by location and vibe, so you can post tee times and fill your foursome with people you'll actually enjoy 5 hours with. Now in Greater Victoria & Vancouver Island.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --pine:#0F3D2E; --pine-2:#1c5c41; --cream:#F4F1E6;
+    --cream-2:#eae6d6; --lime:#C8F23C; --lime-deep:#a5cf1f; --flag:#FF6B35;
+    --ink:#16271f; --muted:#5c6b62; --line:#dcd9c9;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{font-family:'Hanken Grotesk',sans-serif;color:var(--ink);background:var(--cream);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  h1,h2,h3,.display{font-family:'Bricolage Grotesque',sans-serif;letter-spacing:-.02em;line-height:1.02}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+
+  header{position:sticky;top:0;z-index:50;backdrop-filter:blur(12px);background:rgba(244,241,230,.82);border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:68px}
+  .logo{font-family:'Bricolage Grotesque';font-weight:800;font-size:24px;color:var(--pine);display:flex;align-items:center;gap:9px}
+  .logo .mark{width:30px;height:30px;border-radius:9px;background:var(--pine);color:var(--lime);display:grid;place-items:center;font-size:16px;font-weight:800}
+  .logo span{color:var(--lime-deep)}
+  .nav-links{display:flex;align-items:center;gap:30px}
+  .nav-links a{font-weight:600;font-size:15px;color:var(--muted);transition:.15s}
+  .nav-links a:hover{color:var(--pine)}
+  .btn{display:inline-flex;align-items:center;gap:8px;font-family:'Hanken Grotesk';font-weight:700;font-size:15px;padding:11px 20px;border-radius:13px;cursor:pointer;border:none;transition:.18s;white-space:nowrap}
+  .btn-ghost{background:transparent;color:var(--pine)}
+  .btn-ghost:hover{background:rgba(15,61,46,.07)}
+  .btn-primary{background:var(--pine);color:#fff}
+  .btn-primary:hover{background:var(--pine-2);transform:translateY(-1px)}
+  .btn-lime{background:var(--lime);color:var(--pine)}
+  .btn-lime:hover{background:var(--lime-deep);transform:translateY(-1px)}
+  .nav-cta{display:flex;align-items:center;gap:8px}
+
+  .hero{position:relative;padding:72px 0 90px;overflow:hidden}
+  .hero::before{content:'';position:absolute;inset:0;z-index:0;background:radial-gradient(700px 460px at 88% -8%, rgba(200,242,60,.28), transparent 60%),radial-gradient(620px 520px at -6% 108%, rgba(28,92,65,.10), transparent 55%);pointer-events:none}
+  .hero-grid{position:relative;z-index:1;display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center}
+  .eyebrow{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);color:var(--pine);font-weight:700;font-size:13px;padding:7px 14px;border-radius:20px;margin-bottom:22px}
+  .eyebrow .dot{width:8px;height:8px;border-radius:50%;background:var(--flag)}
+  .hero h1{font-size:clamp(40px,5.6vw,68px);font-weight:800;color:var(--pine)}
+  .hero h1 em{font-style:normal;color:var(--lime-deep)}
+  .hero p.sub{font-size:19px;line-height:1.5;color:var(--muted);margin:22px 0 32px;max-width:520px}
+  .hero-cta{display:flex;gap:14px;flex-wrap:wrap}
+  .hero-cta .btn{padding:15px 26px;font-size:16px}
+  .trust{display:flex;align-items:center;gap:14px;margin-top:30px;color:var(--muted);font-size:14px;font-weight:600}
+  .trust .who{display:flex}
+  .trust .who span{width:30px;height:30px;border-radius:50%;border:2px solid var(--cream);margin-left:-9px;display:grid;place-items:center;font-size:13px;color:#fff}
+
+  .phone-mock{position:relative;justify-self:center;width:300px;height:610px;background:#0a0d0b;border-radius:42px;padding:10px;box-shadow:0 50px 90px -34px rgba(10,40,28,.55), 0 0 0 2px #1f2420 inset;transform:rotate(2.5deg);transition:transform .25s, box-shadow .25s;display:block}
+  .phone-mock:hover{transform:rotate(0deg) translateY(-6px);box-shadow:0 60px 100px -34px rgba(10,40,28,.6), 0 0 0 2px #1f2420 inset}
+  .try-badge{position:absolute;top:-14px;left:50%;transform:translateX(-50%);z-index:5;white-space:nowrap;background:var(--lime);color:var(--pine);font-weight:800;font-size:12.5px;padding:7px 14px;border-radius:30px;box-shadow:0 10px 22px -10px rgba(15,61,46,.5);opacity:0;transition:.25s}
+  .phone-mock:hover .try-badge{opacity:1;top:-18px}
+  .phone-mock .scr{width:100%;height:100%;border-radius:33px;overflow:hidden;background:var(--cream);position:relative;display:flex;flex-direction:column}
+  .pm-head{background:var(--pine);color:#fff;padding:22px 18px 18px}
+  .pm-head .ph-top{display:flex;justify-content:space-between;align-items:center;font-size:12px;opacity:.85;margin-bottom:14px}
+  .pm-head h4{font-family:'Bricolage Grotesque';font-weight:800;font-size:22px}
+  .pm-head h4 b{color:var(--lime)}
+  .pm-search{margin-top:12px;background:rgba(255,255,255,.14);border-radius:11px;padding:9px 12px;font-size:12px;color:rgba(255,255,255,.7)}
+  .pm-body{flex:1;padding:14px;display:flex;flex-direction:column;gap:11px;overflow:hidden}
+  .pm-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:13px}
+  .pm-card .course{font-family:'Bricolage Grotesque';font-weight:700;font-size:15px;color:var(--pine)}
+  .pm-card .meta{font-size:11px;color:var(--muted);margin-top:3px}
+  .pm-chips{display:flex;gap:6px;margin-top:9px;flex-wrap:wrap}
+  .pm-chip{font-size:10px;font-weight:600;padding:4px 9px;border-radius:9px;background:var(--cream-2);color:var(--ink)}
+  .pm-chip.green{background:rgba(47,175,107,.16);color:#1d7a48}
+  .pm-chip.lime{background:var(--lime);color:var(--pine)}
+  .pm-join{margin-top:11px;background:var(--lime);color:var(--pine);text-align:center;font-weight:800;font-size:12px;padding:9px;border-radius:11px}
+  .pm-nav{display:flex;justify-content:space-around;padding:11px 0 14px;background:#fff;border-top:1px solid var(--line);font-size:18px}
+  .pm-nav .plus{width:34px;height:34px;border-radius:50%;background:var(--pine);color:var(--lime);display:grid;place-items:center;margin-top:-18px}
+
+  .strip{background:var(--pine);color:rgba(255,255,255,.8);padding:18px 0;overflow:hidden;white-space:nowrap}
+  .strip .row{display:inline-flex;gap:42px;animation:scroll 26s linear infinite;font-family:'Bricolage Grotesque';font-weight:600;font-size:16px}
+  .strip .row span b{color:var(--lime)}
+  @keyframes scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+  section{padding:90px 0}
+  .sec-head{max-width:640px;margin-bottom:54px}
+  .sec-tag{font-weight:800;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--lime-deep)}
+  .sec-head h2{font-size:clamp(30px,4vw,46px);font-weight:800;color:var(--pine);margin:12px 0 16px}
+  .sec-head p{font-size:18px;color:var(--muted);line-height:1.5}
+
+  .features{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  .feat{background:#fff;border:1px solid var(--line);border-radius:22px;padding:30px 26px;transition:.2s}
+  .feat:hover{transform:translateY(-4px);box-shadow:0 24px 50px -28px rgba(15,61,46,.3)}
+  .feat .ico{width:52px;height:52px;border-radius:15px;display:grid;place-items:center;font-size:25px;margin-bottom:18px;background:var(--cream-2)}
+  .feat:nth-child(1) .ico{background:rgba(200,242,60,.35)}
+  .feat:nth-child(2) .ico{background:rgba(255,107,53,.16)}
+  .feat:nth-child(3) .ico{background:rgba(47,175,107,.16)}
+  .feat:nth-child(4) .ico{background:rgba(15,61,46,.1)}
+  .feat:nth-child(5) .ico{background:rgba(200,242,60,.35)}
+  .feat:nth-child(6) .ico{background:rgba(255,107,53,.16)}
+  .feat h3{font-size:20px;font-weight:700;color:var(--pine);margin-bottom:8px}
+  .feat p{color:var(--muted);font-size:15px;line-height:1.55}
+
+  .how{background:var(--pine);color:#fff;border-radius:34px;padding:64px 56px;position:relative;overflow:hidden}
+  .how::after{content:'';position:absolute;width:380px;height:380px;right:-90px;top:-120px;border-radius:50%;background:radial-gradient(circle,rgba(200,242,60,.22),transparent 70%)}
+  .how .sec-head h2{color:#fff}
+  .how .sec-tag{color:var(--lime)}
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;position:relative;z-index:1}
+  .step .n{font-family:'Bricolage Grotesque';font-weight:800;font-size:18px;width:44px;height:44px;border-radius:13px;background:var(--lime);color:var(--pine);display:grid;place-items:center;margin-bottom:18px}
+  .step h3{font-size:21px;margin-bottom:9px}
+  .step p{color:rgba(255,255,255,.72);font-size:15px;line-height:1.55}
+
+  .vibe-show{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+  .vchip{background:#fff;border:1px solid var(--line);border-radius:30px;padding:11px 18px;font-weight:600;font-size:15px;color:var(--ink)}
+
+  .courses-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+  .crs{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+  .crs b{display:block;font-family:'Bricolage Grotesque';font-weight:700;color:var(--pine);font-size:15px}
+  .crs span{font-size:12px;color:var(--muted)}
+
+  .cta-band{background:linear-gradient(135deg,var(--lime),#b6e62f);border-radius:34px;padding:70px 40px;text-align:center;position:relative;overflow:hidden}
+  .cta-band h2{font-size:clamp(32px,4.4vw,52px);font-weight:800;color:var(--pine);max-width:680px;margin:0 auto 16px}
+  .cta-band p{color:#274b39;font-size:18px;margin-bottom:30px;font-weight:500}
+
+  footer{background:var(--pine);color:rgba(255,255,255,.7);padding:56px 0 34px}
+  .foot-grid{display:flex;justify-content:space-between;flex-wrap:wrap;gap:30px;padding-bottom:34px;border-bottom:1px solid rgba(255,255,255,.12)}
+  .foot-col h5{color:#fff;font-size:14px;margin-bottom:14px;font-weight:700;font-family:'Hanken Grotesk'}
+  .foot-col a{display:block;color:rgba(255,255,255,.65);font-size:14px;margin-bottom:9px;transition:.15s}
+  .foot-col a:hover{color:var(--lime)}
+  .foot-bottom{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;padding-top:24px;font-size:13px;color:rgba(255,255,255,.5)}
+
+  .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
+  .reveal.in{opacity:1;transform:none}
+
+  @media(max-width:900px){
+    .hero-grid{grid-template-columns:1fr;gap:46px}
+    .phone-mock{transform:none}
+    .features{grid-template-columns:1fr 1fr}
+    .steps{grid-template-columns:1fr}
+    .courses-grid{grid-template-columns:1fr 1fr}
+    .nav-links{display:none}
+    .how{padding:48px 28px}
+  }
+  @media(max-width:560px){
+    .features{grid-template-columns:1fr}
+    section{padding:64px 0}
+    .hero{padding:48px 0 64px}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a href="#" class="logo"><span class="mark">⛳</span>Tee<span>Up</span></a>
+    <nav class="nav-links">
+      <a href="#features">Features</a>
+      <a href="#how">How it works</a>
+      <a href="#courses">Courses</a>
+    </nav>
+    <div class="nav-cta">
+      <a href="app.html#app" class="btn btn-primary">📱 Try the app</a>
+    </div>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap hero-grid">
+    <div class="hero-copy reveal in">
+      <div class="eyebrow"><span class="dot"></span> Now teeing off in Greater Victoria &amp; Vancouver Island</div>
+      <h1>Find golfers you <em>actually</em> want to spend 5 hours with.</h1>
+      <p class="sub">TeeUp matches you with players by location and vibe — pace, music, competitiveness, the works. Post a tee time, fill your foursome, and skip the awkward rounds with strangers.</p>
+      <div class="hero-cta">
+        <a href="app.html#app" class="btn btn-primary" style="padding:16px 30px;font-size:17px">📱 Try the app</a>
+      </div>
+      <p style="margin-top:14px;font-size:14px;color:var(--muted);font-weight:500">No download, no App Store needed — experience the full TeeUp app right in your browser.</p>
+      <div class="trust">
+        <div class="who">
+          <span style="background:#0F3D2E">🏌</span>
+          <span style="background:#FF6B35">⛳</span>
+          <span style="background:#1d7a48">🏆</span>
+        </div>
+        Built by golfers, for golfers. Free to join.
+      </div>
+    </div>
+
+    <a href="app.html#app" class="phone-mock reveal in" style="cursor:pointer" title="Try the app">
+      <div class="try-badge">📱 Tap to try the app →</div>
+      <div class="scr">
+        <div class="pm-head">
+          <div class="ph-top"><span>9:41</span><span>📶 🔋</span></div>
+          <h4>Tee<b>Up</b></h4>
+          <div class="pm-search">📍 Victoria · Find your squad</div>
+        </div>
+        <div class="pm-body">
+          <div class="pm-card">
+            <div class="course">Cedar Hill Golf Course <span style="color:#16a34a;font-size:11px;font-weight:700">● 4 km</span></div>
+            <div class="meta">Ash B. · Sun, Jun 8 · 8:30 AM</div>
+            <div class="pm-chips">
+              <span class="pm-chip">🏆 Play for fun</span>
+              <span class="pm-chip">⏱️ Medium pace</span>
+              <span class="pm-chip">🎵 Music on</span>
+            </div>
+            <div class="pm-chips" style="margin-top:7px">
+              <span class="pm-chip green">🟢 2 spots open</span>
+              <span class="pm-chip">⛳ 18 holes</span>
+            </div>
+            <div class="pm-join">Request to join</div>
+          </div>
+          <div class="pm-card">
+            <div class="course">Bear Mountain — Valley</div>
+            <div class="meta">Jordan B. · Mon, Jun 9 · 2:10 PM</div>
+            <div class="pm-chips">
+              <span class="pm-chip lime">🍺 Social drinks</span>
+              <span class="pm-chip">🚶 Walking</span>
+            </div>
+          </div>
+        </div>
+        <div class="pm-nav">
+          <span>🏠</span><span>📅</span><span class="plus">＋</span><span>👥</span><span>👤</span>
+        </div>
+      </div>
+    </a>
+  </div>
+</div>
+
+<div class="strip">
+  <div class="row">
+    <span>⛳ Cedar Hill</span><span><b>·</b></span><span>Bear Mountain</span><span><b>·</b></span>
+    <span>Cordova Bay</span><span><b>·</b></span><span>Olympic View</span><span><b>·</b></span>
+    <span>Highland Pacific</span><span><b>·</b></span><span>Gorge Vale</span><span><b>·</b></span>
+    <span>Uplands</span><span><b>·</b></span><span>Royal Colwood</span><span><b>·</b></span>
+    <span>⛳ Cedar Hill</span><span><b>·</b></span><span>Bear Mountain</span><span><b>·</b></span>
+    <span>Cordova Bay</span><span><b>·</b></span><span>Olympic View</span><span><b>·</b></span>
+    <span>Highland Pacific</span><span><b>·</b></span><span>Gorge Vale</span><span><b>·</b></span>
+    <span>Uplands</span><span><b>·</b></span><span>Royal Colwood</span><span><b>·</b></span>
+  </div>
+</div>
+
+<section id="features">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="sec-tag">Why TeeUp</div>
+      <h2>Everything you need to never play a bad round again.</h2>
+      <p>Golf is more fun with the right people. TeeUp handles the matchmaking, the coordination, and the chat — you just show up and play.</p>
+    </div>
+    <div class="features">
+      <div class="feat reveal"><div class="ico">🎯</div><h3>Vibe matching</h3><p>Match on what actually matters: pace of play, competitiveness, music, and whether the cart's stocked. Find your kind of round.</p></div>
+      <div class="feat reveal"><div class="ico">⛳</div><h3>Post a tee time</h3><p>Got a slot booked? Post it, set how many spots are open, and let nearby golfers request to join your foursome.</p></div>
+      <div class="feat reveal"><div class="ico">👥</div><h3>Find your squad</h3><p>Browse golfers near you, send friend requests, and build a crew you can ping the next time you've got an open spot.</p></div>
+      <div class="feat reveal"><div class="ico">💬</div><h3>Group &amp; direct chat</h3><p>Every tee time gets its own group chat. Message friends directly, share details, and lock in the plan.</p></div>
+      <div class="feat reveal"><div class="ico">📍</div><h3>Local first</h3><p>See how far each course and player is from you. Built for Greater Victoria and the whole Vancouver Island golf trail.</p></div>
+      <div class="feat reveal"><div class="ico">🔔</div><h3>Stay in the loop</h3><p>Get notified when someone requests to join, accepts you, invites you to play, or messages you. Never miss a round.</p></div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="how reveal" id="how">
+      <div class="sec-head">
+        <div class="sec-tag">How it works</div>
+        <h2>From signup to first swing in minutes.</h2>
+      </div>
+      <div class="steps">
+        <div class="step"><div class="n">1</div><h3>Set your vibe</h3><p>Tell us your handicap, your home turf, and how you like to play. Your profile does the matchmaking for you.</p></div>
+        <div class="step"><div class="n">2</div><h3>Post or join</h3><p>Drop a tee time you've booked, or browse the feed and request to join rounds that fit your style and schedule.</p></div>
+        <div class="step"><div class="n">3</div><h3>Play your round</h3><p>Coordinate in the group chat, meet at the first tee, and enjoy 5 hours with people you actually click with.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="sec-tag">Your round, your rules</div>
+      <h2>Tag the round the way you'd actually describe it.</h2>
+      <p>No two golfers want the same thing. Set the tone up front so everyone's on the same page before the first tee.</p>
+    </div>
+    <div class="vibe-show reveal">
+      <span class="vchip">🏆 Competitive</span>
+      <span class="vchip">🌿 Play for fun</span>
+      <span class="vchip">🤝 Beginner-friendly</span>
+      <span class="vchip">⚡ Fast pace</span>
+      <span class="vchip">🐢 Slow pace</span>
+      <span class="vchip">🎧 Music on</span>
+      <span class="vchip">🍺 Social drinks</span>
+      <span class="vchip">🚫 Dry round</span>
+      <span class="vchip">🍃 420-friendly</span>
+      <span class="vchip">🛺 Driving carts</span>
+      <span class="vchip">🚶 Walking the course</span>
+    </div>
+  </div>
+</section>
+
+<section id="courses" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="sec-tag">Where you'll play</div>
+      <h2>The whole Island golf trail, in one feed.</h2>
+      <p>Dozens of courses from Greater Victoria up through the Comox Valley — public and private — ready to tag on your tee time.</p>
+    </div>
+    <div class="courses-grid reveal">
+      <div class="crs"><b>Cedar Hill</b><span>Victoria</span></div>
+      <div class="crs"><b>Bear Mountain</b><span>Langford</span></div>
+      <div class="crs"><b>Cordova Bay</b><span>Saanich</span></div>
+      <div class="crs"><b>Olympic View</b><span>Colwood</span></div>
+      <div class="crs"><b>Highland Pacific</b><span>Victoria</span></div>
+      <div class="crs"><b>Gorge Vale</b><span>Victoria</span></div>
+      <div class="crs"><b>Uplands</b><span>Oak Bay</span></div>
+      <div class="crs"><b>Arbutus Ridge</b><span>Cobble Hill</span></div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="cta-band reveal">
+      <h2>Your next great round is one tap away.</h2>
+      <p>Join the golfers already teeing up across Vancouver Island.</p>
+      <a href="app.html#app" class="btn btn-primary" style="padding:16px 32px;font-size:17px">📱 Try the app</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div style="max-width:300px">
+        <a href="#" class="logo"><span class="mark">⛳</span>Tee<span style="color:var(--lime)">Up</span></a>
+        <p style="margin-top:14px;font-size:14px;line-height:1.5">Find golfers you actually want to spend 5 hours with. Greater Victoria &amp; Vancouver Island.</p>
+      </div>
+      <div class="foot-col">
+        <h5>Product</h5>
+        <a href="#features">Features</a>
+        <a href="#how">How it works</a>
+        <a href="#courses">Courses</a>
+        <a href="app.html#app">Try the app</a>
+      </div>
+      <div class="foot-col">
+        <h5>Try it</h5>
+        <a href="app.html#app">📱 Try the app</a>
+      </div>
+      <div class="foot-col">
+        <h5>Company</h5>
+        <a href="support.html">Support</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="#">Terms</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>&copy; 2026 TeeUp. Made on Vancouver Island.</span>
+      <span>⛳ See you on the first tee.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold:.12 });
+  document.querySelectorAll('.reveal').forEach((el,i)=>{ el.style.transitionDelay=(i%3*0.08)+'s'; io.observe(el); });
+</script>
+</body>
+</html>

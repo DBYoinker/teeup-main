@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TeeUp — Support &amp; Help</title>
+<meta name="description" content="Get help with TeeUp: account, tee times, friends, safety, and contacting our team.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --pine:#0F3D2E; --pine-2:#1c5c41; --cream:#F4F1E6;
+    --cream-2:#eae6d6; --lime:#C8F23C; --lime-deep:#a5cf1f; --flag:#FF6B35;
+    --ink:#16271f; --muted:#5c6b62; --line:#dcd9c9;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{font-family:'Hanken Grotesk',sans-serif;color:var(--ink);background:var(--cream);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  h1,h2,h3,.display{font-family:'Bricolage Grotesque',sans-serif;letter-spacing:-.02em;line-height:1.05}
+  a{color:var(--pine-2);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:840px;margin:0 auto;padding:0 24px}
+
+  header{position:sticky;top:0;z-index:50;backdrop-filter:blur(12px);background:rgba(244,241,230,.82);border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:68px;max-width:1120px;margin:0 auto;padding:0 24px}
+  .logo{font-family:'Bricolage Grotesque';font-weight:800;font-size:24px;color:var(--pine);display:flex;align-items:center;gap:9px}
+  .logo .mark{width:30px;height:30px;border-radius:9px;background:var(--pine);color:var(--lime);display:grid;place-items:center;font-size:16px;font-weight:800}
+  .logo span{color:var(--lime-deep)}
+  .btn{display:inline-flex;align-items:center;gap:8px;font-family:'Hanken Grotesk';font-weight:700;font-size:15px;padding:11px 20px;border-radius:13px;cursor:pointer;border:none;transition:.18s;white-space:nowrap}
+  .btn-primary{background:var(--pine);color:#fff}
+  .btn-primary:hover{background:var(--pine-2);transform:translateY(-1px);text-decoration:none}
+
+  .hero{padding:64px 0 28px;position:relative;overflow:hidden}
+  .hero::before{content:'';position:absolute;inset:0;z-index:0;background:radial-gradient(620px 380px at 90% -20%, rgba(200,242,60,.26), transparent 60%);pointer-events:none}
+  .eyebrow{position:relative;z-index:1;display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);color:var(--pine);font-weight:700;font-size:13px;padding:7px 14px;border-radius:20px;margin-bottom:18px}
+  .eyebrow .dot{width:8px;height:8px;border-radius:50%;background:var(--flag)}
+  .hero h1{position:relative;z-index:1;font-size:clamp(34px,5vw,52px);font-weight:800;color:var(--pine)}
+  .hero p{position:relative;z-index:1;font-size:18px;color:var(--muted);margin-top:16px;max-width:560px;line-height:1.5}
+
+  .contact-card{background:var(--pine);color:#fff;border-radius:24px;padding:34px 32px;margin:14px 0 40px;position:relative;overflow:hidden}
+  .contact-card::after{content:'';position:absolute;width:300px;height:300px;right:-80px;top:-110px;border-radius:50%;background:radial-gradient(circle,rgba(200,242,60,.22),transparent 70%)}
+  .contact-card h2{font-size:24px;margin-bottom:8px;position:relative;z-index:1}
+  .contact-card p{color:rgba(255,255,255,.8);font-size:15.5px;line-height:1.55;position:relative;z-index:1;max-width:560px}
+  .contact-actions{position:relative;z-index:1;display:flex;gap:12px;flex-wrap:wrap;margin-top:20px}
+  .contact-actions a{font-weight:700;font-size:15px;padding:12px 22px;border-radius:13px;transition:.18s}
+  .a-lime{background:var(--lime);color:var(--pine)}
+  .a-lime:hover{background:var(--lime-deep);text-decoration:none;transform:translateY(-1px)}
+  .a-ghost{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.28)}
+  .a-ghost:hover{background:rgba(255,255,255,.2);text-decoration:none}
+  .reply-note{position:relative;z-index:1;margin-top:16px;font-size:13.5px;color:rgba(255,255,255,.6)}
+
+  .faq h2{font-size:28px;color:var(--pine);margin-bottom:6px}
+  .faq>p.lead{color:var(--muted);margin-bottom:24px;font-size:16px}
+  details{background:#fff;border:1px solid var(--line);border-radius:16px;padding:4px 22px;margin-bottom:12px;transition:.18s}
+  details[open]{box-shadow:0 14px 34px -24px rgba(15,61,46,.35)}
+  summary{list-style:none;cursor:pointer;font-family:'Bricolage Grotesque';font-weight:700;font-size:17px;color:var(--pine);padding:18px 0;display:flex;justify-content:space-between;align-items:center;gap:14px}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:'+';font-size:24px;color:var(--lime-deep);font-weight:400;line-height:1}
+  details[open] summary::after{content:'–'}
+  details .ans{padding:0 0 20px;color:var(--ink);font-size:15.5px;line-height:1.6}
+  details .ans p+p{margin-top:10px}
+
+  footer{background:var(--pine);color:rgba(255,255,255,.7);padding:46px 0 30px;margin-top:60px}
+  .foot-row{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;font-size:14px}
+  .foot-row a{color:rgba(255,255,255,.78)}
+  .foot-row .links{display:flex;gap:22px;flex-wrap:wrap}
+  @media(max-width:560px){.foot-row{flex-direction:column;align-items:flex-start;gap:14px}}
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="nav">
+    <a href="index.html" class="logo"><span class="mark">⛳</span>Tee<span>Up</span></a>
+    <a href="app.html#app" class="btn btn-primary">📱 Open the app</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <div class="eyebrow"><span class="dot"></span> Help &amp; Support</div>
+    <h1>How can we help?</h1>
+    <p>Questions, feedback, or trouble with your account? We're a small team on Vancouver Island and we read every message.</p>
+  </div>
+</section>
+
+<div class="wrap">
+  <div class="contact-card">
+    <h2>Get in touch</h2>
+    <p>The fastest way to reach us is right inside the app — open <b>Profile → Contact Support</b> and send us a note. Prefer email? Reach us anytime at the address below.</p>
+    <div class="contact-actions">
+      <a class="a-lime" href="app.html#app">💬 Contact support in the app</a>
+      <a class="a-ghost" href="mailto:ashton_b@telus.net">✉️ ashton_b@telus.net</a>
+    </div>
+    <p class="reply-note">We aim to reply within 1–2 business days.</p>
+  </div>
+
+  <div class="faq">
+    <h2>Frequently asked</h2>
+    <p class="lead">Quick answers to the things people ask most.</p>
+
+    <details open>
+      <summary>What is TeeUp?</summary>
+      <div class="ans"><p>TeeUp is a social app that matches golfers by location and playing vibe, so you can find partners you'll actually enjoy a full round with. You can browse open tee times near you, join rounds, post your own open spots, and build a crew of golfers to play with — currently across Greater Victoria and the Lower Mainland.</p></div>
+    </details>
+
+    <details>
+      <summary>How do I create an account?</summary>
+      <div class="ans"><p>Open the app and sign up with your email and a password. There's no email confirmation step, so you're active right away. From there you can set up your golfer profile — name, handicap, home location, and your vibe tags.</p></div>
+    </details>
+
+    <details>
+      <summary>How do I post or join a tee time?</summary>
+      <div class="ans"><p>Tap the <b>+</b> button to post a tee time: pick your course, date, time, holes, cart or walking, group size, and how many spots are open. To join, browse the Feed and tap a round — you'll either join instantly or send a request the host approves, depending on the round's settings.</p></div>
+    </details>
+
+    <details>
+      <summary>How does matching by "vibe" work?</summary>
+      <div class="ans"><p>When you set up your profile, you choose vibe tags like "competitive," "just for fun," "fast pace," "go with the flow," "music on," or "social drinks." In <b>Find your squad</b>, TeeUp highlights golfers nearby who share your tags so you can connect with people who play the way you do.</p></div>
+    </details>
+
+    <details>
+      <summary>Why isn't distance or "closest" sorting working?</summary>
+      <div class="ans"><p>Distance and closest-location sorting only work once you've shared your location with the app. If you've declined the location prompt, those features stay off. You can enable location access for TeeUp in your device's settings, then reopen the app.</p></div>
+    </details>
+
+    <details>
+      <summary>How do I report or block someone?</summary>
+      <div class="ans"><p>On a golfer's profile or within a chat, use the block or report option. Blocking hides that person from your view. Reports come straight to our team — if you ever feel unsafe, please also reach out to us directly using the contact options above so we can look into it quickly.</p></div>
+    </details>
+
+    <details>
+      <summary>How do I change or delete my account?</summary>
+      <div class="ans"><p>You can edit your profile anytime from the Profile tab. To delete your account and associated data, contact us in the app or by email and we'll take care of it. See our <a href="privacy.html">Privacy Policy</a> for details on what we store and how to request deletion.</p></div>
+    </details>
+
+    <details>
+      <summary>Is TeeUp free?</summary>
+      <div class="ans"><p>Yes — TeeUp is free to download and use. Any green fees or course costs shown on a tee time are set by the host and paid directly at the course; TeeUp doesn't process payments.</p></div>
+    </details>
+  </div>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-row">
+      <span>&copy; 2026 TeeUp. Made on Vancouver Island. ⛳</span>
+      <div class="links">
+        <a href="index.html">Home</a>
+        <a href="app.html#app">Open the app</a>
+        <a href="privacy.html">Privacy</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
